@@ -1,0 +1,16 @@
+OCPS – project setup
+
+1. Extract this ZIP file.
+2. Open `OnlineCanteen.sln` in Visual Studio 2019 or a compatible version. Alternatively, use File > Open > Web Site and select the inner `OnlineCanteen` folder (the one containing `Default.aspx`).
+3. Install/enable the .NET Framework 4.7.2 targeting pack and make sure SQL Server, SQL Server Express or LocalDB is running.
+4. Configure `OnlineCanteen/Web.config` > `connectionStrings` > `OCPS` for your SQL Server instance and database. The sample uses LocalDB and a database named `OCPS_DB`.
+5. This repository does NOT contain `OCPS_DB.bak` or a complete database creation script. Use the original compatible OCPS database backup or full schema scripts supplied separately by the project team. The included `OnlineCanteen/Database/SmartAvailability_Update.sql` is a migration for an existing compatible database, not a fresh database installer.
+6. If your existing database needs the smart-availability update, open `OnlineCanteen/Database/SmartAvailability_Update.sql` in SQL Server Management Studio, select the correct OCPS database, review the script, and execute it.
+7. Build and run the application from Visual Studio.
+
+Configuration and security:
+- `SmtpPassword` is blank in the checked-in Web.config. Configure a real SMTP app password only in your local/deployment configuration. Never commit it.
+- Do not commit database passwords, API secrets, private keys or deployment publishing profiles.
+- Default admin credentials depend on the database you use; this source archive does not provide a database backup or credentials.
+
+See `README.md` and `OnlineCanteen/README.md` for additional details.

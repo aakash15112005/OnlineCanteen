@@ -1,0 +1,50 @@
+OCPS UPDATE SUMMARY – Smart Availability & AJAX Improvements
+
+Project base:
+- Existing ASP.NET Web Forms site retained (no new project created).
+- Target framework remains .NET Framework 4.7.2.
+- Open the inner OnlineCanteen folder in Visual Studio 2019 using File > Open > Web Site.
+
+Implemented:
+1. FoodItem.AvailabilityType supports AllDay and CategoryTiming.
+2. Existing Beverage collection/common drink items are migrated to AllDay on first migration.
+3. Category.IsEnabled allows Admin to enable/disable a meal category.
+4. Admin > Food Items allows choosing All Day or Category Timing per item and manually enabling/disabling the item.
+5. Admin > Categories allows editing start/end times and enabling/disabling a category.
+6. All availability checks use India Standard Time (India Standard Time / IST).
+7. Active category items are prioritized in the menu; unavailable category items remain visible but cannot be added.
+8. Server-side validation applies to Add to Cart, cart quantity changes, Reorder, and final order placement.
+9. Cart quantity changes and removals use AJAX; menu availability is polled without a full-page reload.
+10. Admin dashboard has additional database-backed status/revenue cards and AJAX statistics polling.
+11. Admin order status changes use AJAX; order status/payment changes are reflected in employee order views without forcing a page reload.
+12. Master page uses ASP.NET UpdatePanel asynchronous postbacks for normal Web Forms actions. Food image upload remains a full postback because multipart upload requires it.
+13. Added Database/SmartAvailability_Update.sql and setup notes.
+
+Database:
+- Restore the supplied OCPS_DB.bak as OCPS_DB first.
+- Run OnlineCanteen/Database/SmartAvailability_Update.sql in SSMS.
+- Bootstrap also checks and adds the two new columns automatically when the restored database is reachable.
+- The original full database creation script was not present in the uploaded ZIP, so this delivery expects the supplied backup to be restored.
+
+Security cleanup:
+- The previous SMTP password was removed from Web.config. Re-enter your Gmail App Password in SmtpPassword before using password-reset emails.
+- The embedded Web Deploy publish profile and local email/error artifacts were removed from the output for security. Recreate/download your hosting publish profile if needed.
+
+Validation performed in this environment:
+- JavaScript files passed Node syntax checks.
+- Web.config passed XML parsing.
+- ZIP archive integrity passed.
+- SQL Server restore/build/run testing was not possible here because SQL Server / Visual Studio build tools are not installed in this environment. Test the restored database and project in SSMS + Visual Studio 2019 before deploying to production.
+
+
+LATEST PROJECT REVIEW UPDATE
+- Admin category time inputs now use a responsive two-column layout that stacks cleanly on narrow screens; form controls have consistent sizing and spacing.
+- Admin sidebar now fits the viewport on desktop/laptop without an internal scroll bar; mobile drawer retains scrolling when needed.
+- Admin Food Items management now lists disabled items and items in disabled categories, so the admin can re-enable them instead of losing them from the management list. The existing vegetarian-only filter is preserved.
+- Food image helper now verifies the stored local image path and falls back to Content/no-image.svg when the file is missing.
+- Common Web Forms submit buttons now show action-specific loading text and a spinner, prevent repeat clicks, and restore after UpdatePanel completion or page navigation. Confirmation-protected actions use the same loading behavior only after confirmation.
+- Dashboard JSON output now uses JavaScriptSerializer rather than manually concatenated escaped JSON.
+- Web.config and JavaScript syntax checks passed in this environment. Full ASP.NET / SQL Server execution still requires Visual Studio 2019 + .NET Framework 4.7.2 + your OCPS_DB database.
+
+
+21-Dec-2026 UI update: Admin Food Items grid expanded and compacted for 100% zoom, category form/list spacing refined, sidebar scrolling corrected, async action loading feedback improved, and category same-day time validation tightened. JavaScript syntax and basic ASPX tag balance checked. Full Visual Studio/SQL/browser testing not available; see PROJECT_REVIEW_AND_CHANGES.md.

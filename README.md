@@ -1,29 +1,43 @@
-# OCPS – Online Pre-Order Canteen System
+# Online Pre-Order Canteen System (OCPS)
 
-ASP.NET Web Forms application using C#, .NET Framework 4.7.2, SQL Server (ADO.NET), Bootstrap 5.3 and Font Awesome.
+OCPS is a canteen pre-order web application built with ASP.NET Web Forms, C#, .NET Framework 4.7.2, SQL Server (ADO.NET), Bootstrap 5.3 and Font Awesome.
 
-## Setup
+## Repository contents
 
-1. Open `OnlineCanteen.sln` in Visual Studio 2019 or a compatible version. Alternatively, use **File > Open > Web Site** and select this `OnlineCanteen` folder.
-2. Make sure the .NET Framework 4.7.2 targeting pack and a compatible SQL Server instance are installed.
-3. Configure the `OCPS` connection string in `Web.config` for your local SQL Server and database. The sample connection string uses `(localdb)\MSSQLLocalDB` and database name `OCPS_DB`.
-4. Use an existing compatible OCPS database. This source archive does **not** contain `OCPS_DB.bak`, a full database-creation script, or all historical migrations. The included `Database/SmartAvailability_Update.sql` is only an update script for an existing database; it cannot create the complete database from scratch.
-5. If applicable, run `Database/SmartAvailability_Update.sql` in SQL Server Management Studio with the intended OCPS database selected. Review the script before applying it to important data.
-6. Build and run the website from Visual Studio.
+- `OnlineCanteen.sln` — Visual Studio solution.
+- `OnlineCanteen/` — Web Forms pages, C# code-behind, shared application code, styles, scripts and images.
+- `OnlineCanteen/Database/` — database documentation and the available SQL migration script.
+- `AUTH_UPGRADE.md`, `FIXES.md`, `PROJECT_REVIEW_AND_CHANGES.md`, `Test_Checklist.md` and other project notes.
 
-## Included smart-availability migration
+## Requirements
 
-The available migration adds `FoodItem.AvailabilityType` (default `CategoryTiming`) and `Category.IsEnabled` (default enabled) if those columns do not exist. It sets Snacks items to `AllDay` and disables items/categories in the listed Beverages, Desserts, Healthy and Combos collections/categories. Refer to the SQL file for the exact conditions and verification query.
+- Windows with Visual Studio 2019 or a compatible Visual Studio version that supports ASP.NET Web Forms and .NET Framework 4.7.2.
+- .NET Framework 4.7.2 developer/targeting pack.
+- SQL Server, SQL Server Express or LocalDB.
+- An existing OCPS database compatible with this application.
 
-## Configuration
+## Run locally
 
-- Change the database connection string for your environment.
-- `SmtpPassword` is blank in this repository. Configure an SMTP app password only in your local copy or deployment secret store; never commit it.
-- `GoogleClientId` is an OAuth client identifier. Set the authorized origins and redirect URIs for your own deployment.
-- Update canteen details and other app settings as required.
+1. Clone or download this repository.
+2. Open `OnlineCanteen.sln` in Visual Studio. If needed, you can instead use **File > Open > Web Site** and select the `OnlineCanteen` folder containing `Default.aspx`.
+3. Open `OnlineCanteen/Web.config` and update the `OCPS` connection string for your SQL Server instance and database. The checked-in example uses `(localdb)\MSSQLLocalDB` and a database named `OCPS_DB`.
+4. Ensure your SQL Server database already contains the schema and data required by OCPS. **This repository does not include a full database backup or a complete database-creation script.** The only included SQL file is `OnlineCanteen/Database/SmartAvailability_Update.sql`; it is a migration for an existing compatible OCPS database, not a standalone database installer.
+5. If the database has not yet received this migration, open the SQL file in SQL Server Management Studio and execute it with the intended OCPS database selected. Review the script before running it on important data.
+6. Build the website/solution and run it using Visual Studio.
 
-## Notes
+## Configuration and secrets
 
-- This repository is source code, not a complete database distribution. Obtain the original compatible database backup or full schema scripts separately from the project team.
-- The project includes local Bootstrap and Font Awesome assets under `Content/vendor`.
-- Review deployment settings separately before publishing to a live server.
+- Never commit real passwords, SMTP app passwords, private keys, database credentials or deployment publishing profiles.
+- The `SmtpPassword` value in the included `Web.config` is blank. Configure your own SMTP settings locally if you need email functionality. Do not commit your real credential.
+- `GoogleClientId` is an OAuth client identifier, not a client secret. Configure authorized origins and redirect URIs in the Google Cloud project for your own deployment.
+- Update the connection string and other environment-specific settings for your local setup.
+
+## Database notes
+
+`OnlineCanteen/Database/SmartAvailability_Update.sql` adds `FoodItem.AvailabilityType` and `Category.IsEnabled` when they are not already present. It sets Snacks items to `AllDay` and disables ordering for the listed Beverages, Desserts, Healthy and Combos collections/categories. Check the SQL comments and results against your intended database before applying it.
+
+For database setup, use the original project database backup or full schema scripts supplied separately by the project team. Do not assume this repository alone can create a fresh database.
+
+## Important
+
+This repository contains application source code and the available migration/documentation files. A successful local run also depends on a correctly configured compatible SQL Server database and local configuration.
