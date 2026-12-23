@@ -1,0 +1,27 @@
+
+# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+
+# Build files
+Debug/
+Release/
+
+# Application logs
+*.log
+
+# Deployment credentials
+*.pubxml
+*.publishsettings
+
+# Environment secrets
+.env
+.env.*
+
+# Windows files
+Thumbs.db
+.DS_Store
