@@ -1,0 +1,13 @@
+OCPS CART / ADMIN ORDER UPDATE NOTES
+
+Changes in this update:
+1. Admin order status now uses the Repeater server-side Save command inside the existing ASP.NET UpdatePanel. This avoids depending on the custom admin AJAX handler for status changes while keeping the page update asynchronous.
+2. Order status changes are no longer rolled back if the optional employee notification insert fails. The notification failure is written to App_Data/errors.log.
+3. API exceptions are logged in App_Data/errors.log and the API returns a clean JSON error response.
+4. Site.Master cache-busts the front-end script to avoid stale browser JavaScript.
+
+If Add to Cart still fails after this update:
+- Rebuild the site and clear browser cache (Ctrl+Shift+R).
+- Reproduce one failed Add click.
+- Open the project's App_Data/errors.log and inspect the latest entry.
+The exact SQL exception in that log identifies any database schema mismatch that cannot be diagnosed from a browser screenshot alone.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-label="Lemon Soda">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9F1F5"/><stop offset="1" stop-color="#B6E3EC"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".22"/></filter></defs>
+<rect width="600" height="450" fill="url(#g)"/>
+<circle cx="70" cy="70" r="90" fill="#fff" opacity=".28"/><circle cx="540" cy="400" r="120" fill="#fff" opacity=".24"/>
+<path d="M500 60c30 0 48 18 48 48-30 0-48-18-48-48z" fill="#3BA7BD" opacity=".55"/><path d="M60 360c26 0 42 16 42 42-26 0-42-16-42-42z" fill="#3BA7BD" opacity=".45"/>
+<circle cx="300" cy="240" r="140" fill="#fff" opacity=".85"/><circle cx="300" cy="240" r="122" fill="none" stroke="#3BA7BD" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<text x="300" y="246" font-size="170" text-anchor="middle" dominant-baseline="central" font-family="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif" filter="url(#sh)">🍋</text>
+</svg>

@@ -1,0 +1,39 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.Master.cs" Inherits="SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#A3D977" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="OCPS" />
+    <title>OCPS - Online Pre-Order Canteen</title>
+    <link rel="icon" type="image/svg+xml" href="<%= ResolveUrl("~/Images/Logo/logo.svg") %>" />
+    <link rel="apple-touch-icon" href="<%= ResolveUrl("~/Images/Logo/icon-192.png") %>" />
+    <link rel="manifest" href="<%= ResolveUrl("~/manifest.json") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/vendor/bootstrap.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/vendor/fontawesome/css/all.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/ocps.css") %>?v=4" />
+    <asp:ContentPlaceHolder ID="Head" runat="server" />
+</head>
+<body id="bodyTag" runat="server">
+<form id="form1" runat="server">
+    <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true" />
+    <asp:Literal ID="litHeader" runat="server" />
+    <asp:Literal ID="litWrapStart" runat="server" />
+    <asp:Literal ID="litNag" runat="server" />
+    <asp:UpdatePanel ID="upMainContent" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="true">
+        <ContentTemplate>
+            <asp:ContentPlaceHolder ID="Body" runat="server" />
+        </ContentTemplate>
+    </asp:UpdatePanel>
+    <asp:Literal ID="litWrapEnd" runat="server" />
+    <asp:Literal ID="litTabs" runat="server" />
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+</form>
+<script src="<%= ResolveUrl("~/Content/vendor/bootstrap.bundle.min.js") %>"></script>
+<script src="<%= ResolveUrl("~/Content/ocps.js") %>?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Login / Register / password reset only. Uses the colours from ocps.css. */
+.pw-wrap{position:relative}
+.pw-wrap .form-control{padding-right:48px}
+.pw-wrap input::-ms-reveal{display:none}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);border-radius:10px;cursor:pointer}
+.pw-eye:hover{color:var(--deep)}
+.pw-eye:focus-visible{outline:2px solid var(--secondary)}
+.pw-meter{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.pw-meter i{display:block;height:100%;width:0;transition:width .25s,background-color .25s}
+.pw-label{font-size:.78rem;font-weight:700;color:var(--muted);min-height:1.2em}
+.auth-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:1rem;font-weight:600}
+.auth-check{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer}
+.auth-check input{width:18px;height:18px;accent-color:var(--secondary)}
+.auth-or{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--muted);font-size:.85rem}
+.auth-or::before,.auth-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.google-btn{display:flex;justify-content:center;min-height:44px}
+.auth-form .alert{animation:authIn .3s}
+
+@keyframes authIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.auth-form .alert{animation:none}.pw-meter i{transition:none}}
